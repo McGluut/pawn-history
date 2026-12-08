@@ -1,0 +1,35 @@
+{
+  "baseline_sha256": "330720d3a321d8572cc6a805634c88c74c4cfb7fa348c944172b60c9a516f16e",
+  "candidate_sha256": "79224a08d6809b40c758fad966a3f8fc921f5f960c2a380cc942cde9ad5d82db",
+  "candidate_config_sha256": "87589ba07bb5fc78ebcff84e733775c2bb1501ffff36d7957f1a8b6493b10098",
+  "opening_source_sha256": "5a4b819e5c067792ebb4d6c7c68811c4c2275b49b811660c86527534eff05158",
+  "clock": 15,
+  "games": 320,
+  "win": 102,
+  "draw": 132,
+  "loss": 86,
+  "cap": 0,
+  "pairs_observed": 160,
+  "pairs_resolved": 160,
+  "pairs_won": 18,
+  "pairs_lost": 2,
+  "pairs_tied": 140,
+  "paired_sign_p": 0.00020122528076171875,
+  "resolved": {
+    "observed": 0.525,
+    "one_sided_95_lower": 0.5140625,
+    "two_sided_95": [
+      0.5125,
+      0.5390625
+    ]
+  },
+  "reasons": {
+    "CHECKMATE": 188,
+    "THREEFOLD_REPETITION": 115,
+    "INSUFFICIENT_MATERIAL": 8,
+    "STALEMATE": 9
+  },
+  "reroutes": 56,
+  "package_version": 1,
+  "trace_sha256": "b6075c8e0a180f92ab4d4bf79e3506a3526cdfa6a6e0c08e25267e36ca3172f4"
+}

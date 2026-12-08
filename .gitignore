@@ -1,0 +1,5 @@
+/.venv/
+/weights/
+/benchmarks/node_modules/
+/benchmarks/run-*.json*
+__pycache__/
