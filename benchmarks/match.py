@@ -67,9 +67,11 @@ def summarize(rows):
         sample=sorted(statistics.mean(rng.choices(seq,k=len(seq))) for _ in range(8000))
         return {'observed':statistics.mean(seq),'one_sided_95_lower':sample[400],'two_sided_95':[sample[200],sample[7800]]}
     win=sum(p>.5 for p in pairs); lose=sum(p<.5 for p in pairs)
+    a_times = [ms for row in rows for ms in row.get('a_ms', ())]
+    b_times = [ms for row in rows for ms in row.get('b_ms', ())]
     return dict(games=len(rows),win=counts[1.],draw=counts[.5],loss=counts[0.],cap=counts[None],pairs_observed=len(pessimistic),pairs_resolved=len(pairs),pairs_won=win,pairs_lost=lose,pairs_tied=len(pairs)-win-lose,
         paired_sign_p=binomtest(win,win+lose,p=.5,alternative='greater').pvalue if win+lose else 1.0,
         resolved=band(pairs),pessimistic=band(pessimistic),optimistic=band(optimistic),
         reasons=dict(collections.Counter(r['reason'] for r in rows)),
-        a_median_ms=statistics.median(v for r in rows for v in r['a_ms']) if rows else None,
-        b_median_ms=statistics.median(v for r in rows for v in r['b_ms']) if rows else None)
+        a_median_ms=statistics.median(a_times) if a_times else None,
+        b_median_ms=statistics.median(b_times) if b_times else None)

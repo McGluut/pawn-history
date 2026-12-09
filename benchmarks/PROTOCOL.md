@@ -6,7 +6,7 @@ Each of 160 opening lines was used twice with colors swapped. The 16-ply opening
 
 Each player had 15 seconds of cumulative move computation, with zero increment and a 240-ply cap after the opening. The referee checked `board.outcome(claim_draw=True)`, including available intended-move claims, before the next turn. Claim checks were outside both selectors. No game flagged or reached the cap in the published match.
 
-A win counts as one point and a draw as half a point. The 95% interval bootstraps opening pairs, rather than individual games, using 8,000 resamples. Results, pinned checkpoints and the released move trace digest are in [the summary](pawn-head-to-head.summary.json).
+A win counts as one point and a draw as half a point. For the interval, average the two scores in each opening pair and keep pair order as archived. Python's `random.Random(631177).choices` draws 8,000 samples of 160 pair scores with replacement. Take the means and sort them. The 95% interval uses zero-based indices 200 and 7800. Keeping the same order gives the same finite seeded result. A score histogram alone retains the bootstrap distribution but can change the endpoints of that seeded computation. Results, pinned checkpoints and the released move trace digest are in [the summary](pawn-head-to-head.summary.json).
 
 ## Verify the archived games
 
@@ -15,6 +15,12 @@ With Node.js and npm, run the following from the repository root. The trace cont
 ```sh
 npm ci --prefix benchmarks
 node benchmarks/replay.cjs benchmarks/pawn-head-to-head.jsonl
+```
+
+With the project's Python dependencies installed, reproduce the score, pairing and interval without fetching model weights.
+
+```sh
+python benchmarks/verify_score.py
 ```
 
 ## Generate new games on the same opening set
